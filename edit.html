@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+ <html>
+   <head>
+     <meta charset="utf-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>SFERA</title>
+
+
+     <!-- jQuery -->
+     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+     <!-- Bootstrap -->
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"></link>
+
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+    </style>
+
+     <link rel="stylesheet" href="./edit-page.css">
+
+
+     <!-- Tableau Extensions API Library  -->
+     <!-- library is in the /lib directory -->
+     <!-- <script src="../../lib/tableau.extensions.1.latest.js"></script> -->
+
+     <script type="text/javascript" src="https://cdn.datatables.net/1.10.1/js/jquery.dataTables.min.js"></script>
+
+     <!-- Your JavaScript code that uses the Extensions API goes here -->
+     <script src="./edit.js"></script>
+
+     
+     </head>
+
+
+     <body>
+        <nav>
+          <img src="/sfera2_app_logo.png" style="width:100px; height:50px;">
+          <div id="return-home">
+            <a href="/" id="back-link">
+                <i class="bi bi-house"></i>
+            </a>
+          </div>
+          <!-- <div id="system-button">
+            <a href="/system-id.html" id="system-link">
+              System ID
+            </a>
+          </div> -->
+        </nav>
+        
+
+        <h1 id="editPageTitle">Edit Page</h1>
+
+        <div id="employee-dropdown">
+          <!-- <input class="form-control" type="text" id="search-input" placeholder="Search employees"> -->
+            <select id="employeee-dropdown" onchange="getEmployeeData()" class="form-control">
+            </select>
+        </div>
+
+        <div id="loading-container">
+          <div id="data-loader"></div>
+          <div id="data-loading-message">
+            <small>Initiating Databricks SQL Warehouse... Please wait (can take up to 5 minutes)</small>
+          </div>
+        </div>
+
+
+        <div id="current-table-container">
+          <h3 id="current-table-title">Current Data <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#edit"></i></h3>
+          <table class="table current-table-equal-columns" id="current-data-table">
+            <colgroup>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+            </colgroup>
+              <thead>
+                  <tr>
+                      <th>UID</th>
+                      <!-- <th>Department <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#editDepartment"></i></th> -->
+                      <th>Department</th>
+                      <th style="display:none">Department Start</th>
+                      <!-- <th>Start Date</th> -->
+                      <!-- <th>Group <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#editGroup"></i></th> -->
+                      <th>Group</th>
+                      <th style="display:none">Group Start</th>
+                      <!-- <th>Start Date</th> -->
+                      <!-- <th>Job Title <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#editJobTitle"></i></th> -->
+                      <th>Job Title</th>
+                      <th style="display:none">Job Title Start</th>
+                      <!-- <th>Start Date</th> -->
+                      <!-- <th>Supervisor <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#editSupervisor"></i></th> -->
+                      <th>Supervisor</th>
+                      <th style="display:none">Supervisor Start</th>
+                      <!-- <th>Start Date</th> -->
+                  </tr>
+              </thead>
+              <tbody id=current-tbody>
+                  <tr>
+                      <td>
+                        <input id="employeeUID" value="" disabled>
+                      </td>
+                      <td id="employeeDepartment"></td>
+                      <td id="currentDeptStartDate" style="display:none">
+                        <!-- <input id="currentDeptStartDate" value=""> -->
+                      </td>
+                      <td id="employeeGroup"></td>
+                      <td id="currentGroupStartDate" style="display:none">
+                        <!-- <input id="currentGroupStartDate" value=""> -->
+                      </td>
+                      <td id="employeeJobTitle"></td>
+                      <td id="currentJobTitleStartDate" style="display:none">
+                        <!-- <input id="currentJobTitleStartDate" value=""> -->
+                      </td>
+                      <td id="employeeSupervisor"></td>
+                      <td id="currentSupervisorStartDate" style="display:none">
+                        <!-- <input id="currentSupervisorStartDate" value=""> -->
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+        </div>
+
+        <div id="change-table-container">
+          <!-- <h3 id="all-table-title">All Data</h3> -->
+          <table class="table all-table-equal-columns" id="change-data-table">
+            <colgroup>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+              <col>
+            </colgroup>
+            <thead>
+              <th>UID</th>
+              <th>Type</th>
+              <th>Old Value</th>
+              <th>New Value</th>
+              <th>Old Start Date</th>
+              <th>Start Date</th>
+              <th>Old End Date</th>
+              <th>End Date</th>
+              <th>Current?</th>
+            </thead>
+            <tbody id="allDataTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <!-- <div id="historical-table-container">
+          <h3 id="historical-table-title">Historical Table</h3>
+          <table class="table table-striped" id="historical-table">
+            <thead>
+                <tr>
+                    <th>UID</th>
+                    <th>Change Type</th>
+                    <th>Old Value</th>
+                    <th>Old Start Date</th>
+                    <th>Old End Date</th>
+                    <th>Current?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Department</td>
+                    <td>Department 1</td>
+                    <td>10/1/23</td>
+                    <td>10/3/23</td>
+                    <td>false</td>
+                </tr>
+                <tr>
+                  <td>1</td>
+                  <td>Group</td>
+                  <td>Group 1</td>
+                  <td>10/1/23</td>
+                  <td>10/3/23</td>
+                  <td>false</td>
+              </tr>
+            </tbody>
+          </table>
+        </div> -->
+
+        <!-- <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLongTitle">Edit Department</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                      <form id="departmentSubmitForm">
+                        <small>New Department</small>
+                        <select id="departmentDropdown" class="form-control">
+                          <option value="Department 1">Department 1</option>
+                          <option value="Department 2">Department 2</option>
+                          <option value="Department 3">Department 3</option>
+                        </select>
+
+                        <small>Start Date</small>
+                        <input id="departmentStartDate" type="date" class="form-control">
+
+                        <small>Previous End Date</small>
+                        <input id="departmentEndDate" type="date" class="form-control">
+                        <p id="error-message" style="color: red;"></p>
+                      </form>
+
+                    </div>
+      
+                    <div class="modal-footer">
+                      <div id="loader"></div>
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                      <button class="btn btn-primary" onclick="departmentSubmit()">Submit</button>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div> -->
+
+        <div class="modal fade" id="edit" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Edit</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                  <div class="form-group">
+                    <small>Type</small>
+                    <select id="typeDropdown" class="form-control">
+                      <option value="Department">Department</option>
+                      <option value="Group">Group</option>
+                      <option value="Job Title">Job Title</option>
+                      <option value="Supervisor">Supervisor</option>
+                    </select>
+
+                    <small>New Value</small>
+                    <!-- <input id="newValue" type="text" class="form-control"> -->
+                    <select id="departmentDropdown" class="form-control">
+                    </select>
+
+                    <select id="groupDropdown" style="display:none" class="form-control">
+                    </select>
+
+                    <select id="jobTitleDropdown" style="display:none" class="form-control">
+                    </select>
+
+                    <select id="supervisorDropdown" style="display:none" class="form-control">
+                      <!-- <option>Supervisor 1</option>
+                      <option>Supervisor 2</option> -->
+                    </select>
+                    <input id="supervisorFreeformInput" class="form-control" style="display:none">
+
+                    <small>Start Date</small>
+                    <input id="newStartDate" type="date" class="form-control">
+
+                    <small id="previousEndDateTitle">Previous End Date</small>
+                    <input id="previousEndDate" type="date" class="form-control">
+                    <p id="error-message" style="color: red;"></p>
+                    <!-- <p id="mandatory-message" style="color: black;"></p> -->
+
+                  </div>
+    
+                  <div class="modal-footer">
+                    <div id="loader"></div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button class="btn btn-primary" onclick="editSubmit()" id="editSubmit">Submit</button>
+                  </div>
+              </div>
+            </div>
+          </div>
+      </div>
+
+
+
+
+
+
+
+        <div id="system-id-table-container">
+          <!-- <h3 id="all-table-title">All Data</h3> -->
+          <!-- <h3 id="current-table-title">Current Data <i class="bi bi-pen" id="openModal" data-toggle="modal" data-target="#edit"></i></h3> -->
+          <h3 id="system-id-title">System ID <i class="bi bi-plus add-new-btn" id="openModal" data-toggle="modal" data-target="#insertSystemID"></i></h3>
+          
+          <table class="table equal-columns" id="system-id-table">
+            <colgroup>
+              <col>
+              <col>
+              <col>
+            </colgroup>
+            <thead id="system-head">
+              <th>UID</th>
+              <th>System</th>
+              <th>System ID</th>
+            </thead>
+            <tbody id="tableBody" class="system-body">
+
+            </tbody>
+
+          </table>
+        </div>
+
+        <!-- <div id="add-btn-container">
+          <button class="btn btn-secondary add-new-btn"  id="openModal" data-toggle="modal" data-target="#insertSystemID">
+              <i class="bi bi-plus"></i>
+          </button>
+        </div> -->
+
+        <div class="modal fade" id="insertSystemID" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Add New System ID</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                  <div class="form-group">
+
+                  <!-- <div id="emp-dropdown-container">
+                      <select class="form-control" id="employeee-dropdown" onchange="getEmployeeUID()">
+                          <option>Employee</option>
+                      </select>
+                  </div> -->
+
+                  <!-- <div id="name-container">
+                      <label>Name</label>
+                      <input class="form-control" type="text" id="employeeName" disabled>
+                  </div> -->
+
+                  <div id="uid-container">
+                      <label>UID</label>
+                      <input class="form-control" type="number" id="employee-UID" disabled>
+                  </div>
+          
+                  <div id="system-dropdown-container">
+                      <select class="form-control" id="system-dropdown">
+                          <option>Canvas</option>
+                          <option>DAIS</option>
+                      </select>
+                  </div>
+          
+                  
+          
+                  <div id="employee-systemid-container">
+                      <label>System ID</label>
+                      <input class="form-control" type="text" id="employeeSystemID">
+                  </div>
+          
+                  <!-- <div id="submit-btn-container">
+                      <button class="btn btn-primary" id="system-id-btn" onclick="systemIDSubmit()">Submit</button>
+                  </div> -->
+                    
+  
+
+              </div>
+    
+                  <div class="modal-footer">
+                    <div id="system-submit-loader"></div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" id="sfera-btn-close">Close</button>
+                    <button class="btn btn-primary" onclick="systemIDSubmit()" id="ssystem-id-btn">Submit</button>
+                  </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+
+        <div id="new-changes-container">
+          <h3 id="new-changes-title">Pending Changes</h3>
+          <table class="table" id="new-changes-table">
+              <thead>
+                  <tr>
+                      <th>
+                        UID
+                      </th>
+                      <th>
+                          Change Type
+                      </th>
+                      <!-- <th>
+                          Old Value
+                      </th> -->
+                      <th>
+                          New Value
+                      </th>
+                      <!-- <th>
+                          Previous Start Date
+                      </th> -->
+                      <th>
+                          New Start Date
+                      </th>
+                      <th>
+                          Previous End Date
+                      </th>
+                      <th>Remove Row</th>
+                  </tr>
+              </thead>
+              <tbody id="editTableBody">
+              </tbody>
+          </table>
+        </div>
+        
+        <div class="final-submit-box">
+          <div id="final-submit-loader"></div>
+          <button class="btn btn-primary" id="pre-change-submit" onclick="finalSubmit()">Submit</button>
+        </div>
+
+        <!-- <button onclick="test()">Test</button> -->
+
+        <button id="terminateButton" data-toggle="modal" data-target="#terminate" type="button" class="btn btn-secondary">Terminate</button>
+
+        <div class="modal fade" id="terminate" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="terminateEmployeeHeader"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                  <div class="form-group">
+                    <small>Termination Date</small>
+                    <input id="terminationDate" type="date" class="form-control">
+
+                  </div>
+    
+                  <div class="modal-footer">
+                    <div id="terminate-loader"></div>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button class="btn btn-danger" onclick="terminate()">Submit</button>
+                  </div>
+              </div>
+            </div>
+          </div>
+      </div>
+     </body>
+
+
+ </html>

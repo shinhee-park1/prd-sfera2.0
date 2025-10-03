@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+ <html>
+   <head>
+     <meta charset="utf-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>SFERA</title>
+
+
+     <!-- jQuery -->
+     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+     <!-- Bootstrap -->
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"></link>
+
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+    </style>
+
+     <link rel="stylesheet" href="./sfera.css">
+
+
+     <!-- Tableau Extensions API Library  -->
+     <!-- library is in the /lib directory -->
+     <!-- <script src="../../lib/tableau.extensions.1.latest.js"></script> -->
+
+     <script type="text/javascript" src="https://cdn.datatables.net/1.10.1/js/jquery.dataTables.min.js"></script>
+
+     <!-- Your JavaScript code that uses the Extensions API goes here -->
+     <script src="./sfera.js"></script>
+     
+
+     </head>
+     <body>
+
+      <nav>
+        <img src="/sfera2_app_logo.png" style="width:100px; height:50px;">
+        <div id="return-home">
+          <a href="/" id="back-link">
+              <i class="bi bi-house"></i>
+          </a>
+        </div>
+
+        <div id="edit-button">
+          <a href="edit.html" id="edit-link">
+            Edit Page
+          </a>
+        </div>
+        
+      </nav>
+
+      <!-- <h1 id="sferaTitle">Student-Facing Employee Reporting App</h1> -->
+      <button class="btn btn-secondary add-new-btn"  id="openModal" data-toggle="modal" data-target="#insertPartner">
+        <!-- <i class="bi bi-plus"></i> -->
+        Add New Employee
+      </button>
+
+      <div id="loading-container">
+        <div id="data-loader"></div>
+        <div id="data-loading-message">
+          <small>Initiating Databricks SQL Warehouse... Please wait (can take up to 5 minutes)</small>
+        </div>
+      </div>
+      
+
+
+      <div class="modal fade" id="insertPartner" tabindex="-1" role="dialog" aria-labelledby=" exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLongTitle">Add New Employee</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="supervisorCheck">
+                    <label class="form-check-label" for="supervisorCheck">
+                      Supervisor
+                    </label>
+                  </div>
+                  
+                  
+                  <small>Employee Name</small>
+                  <input id="employeeName" type="text" class="form-control" placeholder="Employee Name">
+
+                  <small>Email</small>
+                  <input id="employeeEmail" type="text" class="form-control" placeholder="Email">
+
+                  <small>Hire Date</small>
+                  <input id="hireDate" type="date" class="form-control">
+
+                  <small>Termination Date</small>
+                  <input id="terminationDate" type="date" class="form-control">
+
+                  <input required type="text" id="supervisorFreeformInput" class="form-control" style="display: none;">
+                </div>
+  
+                <div class="modal-footer">
+                  <div id="loader"></div>
+                  <button type="button" class="btn btn-secondary" data-dismiss="modal" id="sfera-btn-close">Close</button>
+                  <button class="btn btn-primary" onclick="submit()" id="sfera-submit">Submit</button>
+                </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+      
+      <div class="table-container">
+        <table class="table" id="sferaTable">
+          <thead id="sfera-head">
+            <tr>
+              <th id="uidColumn">UID</th>
+              <th id="supervisorColumn">Supervisor</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Hire Date</th>
+              <th>Termination Date</th>
+              <th>Edit</th>
+              <!-- <th>Supervisor</th> -->
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+
+          </tbody>
+        </table>
+      </div>
+
+
+     </body>
+ </html>

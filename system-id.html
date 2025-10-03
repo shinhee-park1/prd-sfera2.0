@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+ <html>
+   <head>
+     <meta charset="utf-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>Employee System IDs</title>
+
+
+     <!-- jQuery -->
+     <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+     <!-- Bootstrap -->
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+
+     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"></link>
+
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+    </style>
+
+     <link rel="stylesheet" href="./system-id.css">
+
+
+     <!-- Tableau Extensions API Library  -->
+     <!-- library is in the /lib directory -->
+     <script src="../../lib/tableau.extensions.1.latest.js"></script>
+
+     <script type="text/javascript" src="https://cdn.datatables.net/1.10.1/js/jquery.dataTables.min.js"></script>
+
+     <!-- Your JavaScript code that uses the Extensions API goes here -->
+     <script src="./system-id.js"></script>
+
+     
+     </head>
+
+
+     <body>
+
+        <nav>
+          <img src="/sfera2_app_logo.png" style="width:100px; height:50px;">
+            <div id="return-home">
+              <a href="/" id="back-link">
+                  <i class="bi bi-house"></i>
+              </a>
+            </div>
+            <div id="edit-button">
+              <a href="edit.html" id="edit-link">
+                Edit Page
+              </a>
+            </div>
+        </nav>
+
+        <h1 id="systemIDTitle">System ID</h1>
+
+
+        <div id="emp-dropdown-container">
+            <!-- <input class="form-control" type="text" id="search-input" placeholder="Search employees"> -->
+            <select class="form-control" id="employeee-dropdown" onchange="getEmployeeUID()">
+                <option>Employee</option>
+            </select>
+        </div>
+
+        <!-- <div id="system-dropdown-container">
+            <select class="form-control" id="system-dropdown">
+                <option>Canvas</option>
+                <option>DAIS</option>
+            </select>
+        </div> -->
+
+        <!-- <div id="uid-container">
+            <label>UID</label>
+            <input class="form-control" type="number" id="employeeUID" disabled>
+        </div> -->
+<!-- 
+        <div id="employee-systemid-container">
+            <label>System ID</label>
+            <input class="form-control" type="number" id="employeeSystemID">
+        </div> -->
+
+        <!-- <div id="submit-btn-container">
+            <button class="btn btn-primary" id="system-id-btn" onclick="systemIDSubmit()">Submit</button>
+        </div> -->
+
+        <div id="system-id-table-container">
+            <!-- <h3 id="all-table-title">All Data</h3> -->
+            <table class="table" id="system-id-table">
+              <thead>
+                <th>UID</th>
+                <th>System</th>
+                <th>System ID</th>
+              </thead>
+              <tbody id="tableBody">
+
+              </tbody>
+
+            </table>
+        </div>
+
+        <div id="add-btn-container">
+            <button class="btn btn-secondary add-new-btn"  id="openModal" data-toggle="modal" data-target="#insertSystemID">
+                <i class="bi bi-plus"></i>
+                    <!-- Add New System ID -->
+            </button>
+        </div>
+        
+
+
+        <div class="modal fade" id="insertSystemID" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLongTitle">Add New System ID</h5>
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+
+                    <!-- <div id="emp-dropdown-container">
+                        <select class="form-control" id="employeee-dropdown" onchange="getEmployeeUID()">
+                            <option>Employee</option>
+                        </select>
+                    </div> -->
+
+                    <!-- <div id="name-container">
+                        <label>Name</label>
+                        <input class="form-control" type="text" id="employeeName" disabled>
+                    </div> -->
+
+                    <div id="uid-container">
+                        <label>UID</label>
+                        <input class="form-control" type="number" id="employee-UID" disabled>
+                    </div>
+            
+                    <div id="system-dropdown-container">
+                        <select class="form-control" id="system-dropdown">
+                            <option>Canvas</option>
+                            <option>DAIS</option>
+                        </select>
+                    </div>
+            
+                    
+            
+                    <div id="employee-systemid-container">
+                        <label>System ID</label>
+                        <input class="form-control" type="text" id="employeeSystemID">
+                    </div>
+            
+                    <!-- <div id="submit-btn-container">
+                        <button class="btn btn-primary" id="system-id-btn" onclick="systemIDSubmit()">Submit</button>
+                    </div> -->
+                      
+    
+
+                </div>
+      
+                    <div class="modal-footer">
+                      <div id="loader"></div>
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal" id="sfera-btn-close">Close</button>
+                      <button class="btn btn-primary" onclick="systemIDSubmit()" id="ssystem-id-btn">Submit</button>
+                    </div>
+                </div>
+              </div>
+            </div>
+            </div>
+        
+        
+
+     </body>
+ </html>
