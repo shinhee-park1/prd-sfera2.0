@@ -28,7 +28,7 @@ $(document).ready(function(){
 
   let post_data = {
     "requestor": "shinhee",
-    "query": "SELECT * FROM hive_metastore.datatools.sfera2_employees"
+    "query": "SELECT * FROM prod_catalog.datatools.sfera2_employees"
   }
 
   fetch("http://10.1.38.5:7499/dbq", {
@@ -129,7 +129,7 @@ async function submit(){
     //getting count to generate UID
     let post_data = {
       "requestor": "shinhee",
-      "query": "SELECT COUNT(*) FROM hive_metastore.datatools.sfera2_employees"
+      "query": "SELECT COUNT(*) FROM prod_catalog.datatools.sfera2_employees"
     }
 
     await fetch("http://10.1.38.5:7499/dbq", {
@@ -165,14 +165,14 @@ async function submit(){
         console.log("no termination date")
         submit_data = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.sfera2_employees VALUES(${count}, '${employeeName}', '${employeeEmail}', '${hireDate}', null, '${supervisorValue}', null)`
+          "query": `INSERT INTO prod_catalog.datatools.sfera2_employees VALUES(${count}, '${employeeName}', '${employeeEmail}', '${hireDate}', null, '${supervisorValue}', null)`
         }
 
       } else{
         console.log("termination date")
         submit_data = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.sfera2_employees VALUES(${count}, '${employeeName}', '${employeeEmail}', '${hireDate}', '${terminationDate}', '${supervisorValue}', null)`
+          "query": `INSERT INTO prod_catalog.datatools.sfera2_employees VALUES(${count}, '${employeeName}', '${employeeEmail}', '${hireDate}', '${terminationDate}', '${supervisorValue}', null)`
         }
 
       }

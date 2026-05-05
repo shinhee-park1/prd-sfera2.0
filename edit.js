@@ -52,7 +52,7 @@ $(document).ready(function(){
 
   let indiv_data_query = {
     "requestor": "user",
-    "query": `select * from hive_metastore.datatools.sfera2_log_changes_final where UID = '${uid}' ORDER BY is_current DESC`
+    "query": `select * from prod_catalog.datatools.sfera2_log_changes_final where UID = '${uid}' ORDER BY is_current DESC`
   }
 
   fetch("http://10.1.38.5:7499/dbq", {
@@ -126,7 +126,7 @@ $(document).ready(function(){
 
       let indiv_system_id_query = {
         "requestor": "user",
-        "query": `SELECT * FROM hive_metastore.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
+        "query": `SELECT * FROM prod_catalog.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
       }
 
       
@@ -317,7 +317,7 @@ const sferaDepartments = []
 
 let get_departments_query = {
   "requestor": "user",
-  "query": `select * from hive_metastore.datatools.sfera2_departments`
+  "query": `select * from prod_catalog.datatools.sfera2_departments`
 }
 
 fetch("http://10.1.38.5:7499/dbq", {
@@ -349,7 +349,7 @@ const sferaGroups = []
 
 let get_groups_query = {
   "requestor": "user",
-  "query": `select * from hive_metastore.datatools.sfera2_groups`
+  "query": `select * from prod_catalog.datatools.sfera2_groups`
 }
 
 fetch("http://10.1.38.5:7499/dbq", {
@@ -383,7 +383,7 @@ fetch("http://10.1.38.5:7499/dbq", {
 
  let get_jobtitles_query = {
    "requestor": "user",
-   "query": `select * from hive_metastore.datatools.sfera2_jobtitles`
+   "query": `select * from prod_catalog.datatools.sfera2_jobtitles`
  }
 
  fetch("http://10.1.38.5:7499/dbq", {
@@ -415,7 +415,7 @@ fetch("http://10.1.38.5:7499/dbq", {
 
  let get_supervisors_query = {
    "requestor": "user",
-   "query": `SELECT NAME FROM hive_metastore.datatools.sfera2_employees where IS_SUPERVISOR = true`
+   "query": `SELECT NAME FROM prod_catalog.datatools.sfera2_employees where IS_SUPERVISOR = true`
  }
 
  fetch("http://10.1.38.5:7499/dbq", {
@@ -452,7 +452,7 @@ fetch("http://10.1.38.5:7499/dbq", {
   
       let employee_post_data = {
         "requestor": "user",
-        "query": `select * from hive_metastore.datatools.sfera2_employees order by name;`
+        "query": `select * from prod_catalog.datatools.sfera2_employees order by name;`
       }
   
       fetch("http://10.1.38.5:7499/dbq", {
@@ -521,7 +521,7 @@ fetch("http://10.1.38.5:7499/dbq", {
 
       let get_pre_changes_query = {
         "requestor": "user",
-        "query": `select * from hive_metastore.datatools.pre_sfera_changes`
+        "query": `select * from prod_catalog.datatools.pre_sfera_changes`
       }
 
       fetch("http://10.1.38.5:7499/dbq", {
@@ -593,7 +593,7 @@ fetch("http://10.1.38.5:7499/dbq", {
   
               let delete_query = {
                 "requestor": "user",
-                "query": `DELETE FROM hive_metastore.datatools.pre_sfera_changes
+                "query": `DELETE FROM prod_catalog.datatools.pre_sfera_changes
                   WHERE
                   UID = ${value0}
                   AND NEW_OBJECT = '${value1}'
@@ -645,7 +645,7 @@ function getEmployeeData(){
 
   let indiv_data_query = {
     "requestor": "user",
-    "query": `select * from hive_metastore.datatools.sfera2_log_changes_final where UID = '${uid}' ORDER BY is_current DESC`
+    "query": `select * from prod_catalog.datatools.sfera2_log_changes_final where UID = '${uid}' ORDER BY is_current DESC`
   }
 
   fetch("http://10.1.38.5:7499/dbq", {
@@ -677,7 +677,7 @@ function getEmployeeData(){
 
     let indiv_system_id_query = {
       "requestor": "user",
-      "query": `SELECT * FROM hive_metastore.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
+      "query": `SELECT * FROM prod_catalog.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
     }
 
     
@@ -798,7 +798,7 @@ function getEmployeeData(){
 
     let indiv_system_id_query = {
       "requestor": "user",
-      "query": `SELECT * FROM hive_metastore.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
+      "query": `SELECT * FROM prod_catalog.datatools.sfera2_employee_system_ids WHERE UID = '${uid}'`
     }
 
     
@@ -884,7 +884,7 @@ async function editSubmit(){
   
         let submit_department_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', null)`
         }
     
@@ -898,7 +898,7 @@ async function editSubmit(){
       } else {
         let submit_department_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', '${previous_end_date}')`
         }
     
@@ -925,7 +925,7 @@ async function editSubmit(){
   
         let submit_group_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', null)`
         }
     
@@ -939,7 +939,7 @@ async function editSubmit(){
       } else{
         let submit_group_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', '${previous_end_date}')`
         }
     
@@ -965,7 +965,7 @@ async function editSubmit(){
       if(newValue == "ADM Team Leader"){
         let update_to_supervisor_query = {
           "requestor": "user",
-          "query": `UPDATE hive_metastore.datatools.sfera2_employees set is_supervisor=true where UID=${uid}`
+          "query": `UPDATE prod_catalog.datatools.sfera2_employees set is_supervisor=true where UID=${uid}`
         }
     
         await fetch("http://10.1.38.5:7499/dbq", {
@@ -982,7 +982,7 @@ async function editSubmit(){
         previous_end_date = null
         let submit_jobtitle_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', null)`
         }
     
@@ -996,7 +996,7 @@ async function editSubmit(){
       } else{
         let submit_jobtitle_query = {
           "requestor": "user",
-          "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+          "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
           VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', '${previous_end_date}')`
         }
     
@@ -1023,7 +1023,7 @@ async function editSubmit(){
         if (previous_end_date == ""){
           let submit_supervisor_query = {
             "requestor": "user",
-            "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+            "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
             VALUES (${uid}, "${typeValue}", "${supervisorFreeformInput}", '${start_date}', null)`
           }
       
@@ -1037,7 +1037,7 @@ async function editSubmit(){
         } else {
           let submit_supervisor_query = {
             "requestor": "user",
-            "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+            "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
             VALUES (${uid}, "${typeValue}", "${supervisorFreeformInput}", '${start_date}', '${previous_end_date}')`
           }
       
@@ -1058,7 +1058,7 @@ async function editSubmit(){
         if (previous_end_date == ""){
           let submit_supervisor_query = {
             "requestor": "user",
-            "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+            "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
             VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', null)`
           }
       
@@ -1072,7 +1072,7 @@ async function editSubmit(){
         } else {
           let submit_supervisor_query = {
             "requestor": "user",
-            "query": `INSERT INTO hive_metastore.datatools.pre_sfera_changes
+            "query": `INSERT INTO prod_catalog.datatools.pre_sfera_changes
             VALUES (${uid}, "${typeValue}", "${newValue}", '${start_date}', '${previous_end_date}')`
           }
       
@@ -1156,23 +1156,23 @@ async function editSubmit(){
 
 //       let update_false_query = {
 //         "requestor": "user",
-//         "query": `UPDATE hive_metastore.datatools.sfera2_log_changes SET is_current = false, end_date = '${prevEndDate}' WHERE (UID=${uid} and change_type="${changeType}" and is_current=true)`
+//         "query": `UPDATE prod_catalog.datatools.sfera2_log_changes SET is_current = false, end_date = '${prevEndDate}' WHERE (UID=${uid} and change_type="${changeType}" and is_current=true)`
 //       };
 
 //       let submit_changes_query = {
 //         "requestor": "user",
-//         "query": `INSERT into hive_metastore.datatools.sfera2_log_changes (UID, CHANGE_TYPE, NEW_VALUE, START_DATE, OLD_END_DATE, IS_CURRENT)
-//         SELECT UID, NEW_OBJECT, NEW_VALUE, NEW_START_DATE, PREVIOUS_END_DATE, true as IS_CURRENT FROM hive_metastore.datatools.pre_sfera_changes`
+//         "query": `INSERT into prod_catalog.datatools.sfera2_log_changes (UID, CHANGE_TYPE, NEW_VALUE, START_DATE, OLD_END_DATE, IS_CURRENT)
+//         SELECT UID, NEW_OBJECT, NEW_VALUE, NEW_START_DATE, PREVIOUS_END_DATE, true as IS_CURRENT FROM prod_catalog.datatools.pre_sfera_changes`
 //       }
 
 //       let delete_pre_changes_query = {
 //         "requestor": "user",
-//         "query": `DELETE FROM hive_metastore.datatools.pre_sfera_changes`
+//         "query": `DELETE FROM prod_catalog.datatools.pre_sfera_changes`
 //       }
 
 //       let final_submit_changes_query = {
 //         "requestor": "user",
-//         "query": `CREATE OR REPLACE TABLE hive_metastore.datatools.sfera2_log_changes_final
+//         "query": `CREATE OR REPLACE TABLE prod_catalog.datatools.sfera2_log_changes_final
 //         AS
 //         SELECT UID,
 //             change_type,
@@ -1183,7 +1183,7 @@ async function editSubmit(){
 //             lag(end_date) over(PARTITION BY UID, change_type ORDER BY start_date) as old_end_date,
 //             end_date, 
 //             is_current
-//         from hive_metastore.datatools.sfera2_log_changes ORDER BY UID, change_type, start_date`
+//         from prod_catalog.datatools.sfera2_log_changes ORDER BY UID, change_type, start_date`
 //       }
 
 //       await fetch("http://10.1.38.5:7499/dbq", {
@@ -1266,7 +1266,7 @@ async function editSubmit(){
 
 //       const updateQuery = {
 //         "requestor": "user",
-//         "query": `UPDATE hive_metastore.datatools.sfera2_log_changes 
+//         "query": `UPDATE prod_catalog.datatools.sfera2_log_changes 
 //                   SET is_current = false, end_date = '${prevEndDate}' 
 //                   WHERE UID=${uid} AND change_type="${changeType}" AND is_current=true`
 //       };
@@ -1283,10 +1283,10 @@ async function editSubmit(){
 //     // 2. Insert all new records from pre_sfera_changes
 //     const insertQuery = {
 //       "requestor": "user",
-//       "query": `INSERT INTO hive_metastore.datatools.sfera2_log_changes 
+//       "query": `INSERT INTO prod_catalog.datatools.sfera2_log_changes 
 //                 (UID, CHANGE_TYPE, NEW_VALUE, START_DATE, OLD_END_DATE, IS_CURRENT)
 //                 SELECT UID, NEW_OBJECT, NEW_VALUE, NEW_START_DATE, PREVIOUS_END_DATE, true 
-//                 FROM hive_metastore.datatools.pre_sfera_changes`
+//                 FROM prod_catalog.datatools.pre_sfera_changes`
 //     };
 
 //     await fetch("http://10.1.38.5:7499/dbq", {
@@ -1300,7 +1300,7 @@ async function editSubmit(){
 //     // 3. Delete processed staging table
 //     const deleteQuery = {
 //       "requestor": "user",
-//       "query": `DELETE FROM hive_metastore.datatools.pre_sfera_changes`
+//       "query": `DELETE FROM prod_catalog.datatools.pre_sfera_changes`
 //     };
 
 //     await fetch("http://10.1.38.5:7499/dbq", {
@@ -1314,7 +1314,7 @@ async function editSubmit(){
 //     // 4. Recompute final log view
 //     const refreshFinalQuery = {
 //       "requestor": "user",
-//       "query": `CREATE OR REPLACE TABLE hive_metastore.datatools.sfera2_log_changes_final
+//       "query": `CREATE OR REPLACE TABLE prod_catalog.datatools.sfera2_log_changes_final
 //             AS
 //         SELECT UID,
 //             change_type,
@@ -1325,7 +1325,7 @@ async function editSubmit(){
 //             lag(end_date) over(PARTITION BY UID, change_type ORDER BY start_date) as old_end_date,
 //             end_date, 
 //             is_current
-//         from hive_metastore.datatools.sfera2_log_changes
+//         from prod_catalog.datatools.sfera2_log_changes
 //         ORDER BY UID, change_type, start_date`
 //     };
 
@@ -1374,7 +1374,7 @@ async function finalSubmit() {
         method: "POST",
         body: JSON.stringify({
           requestor: "user",
-          query: `UPDATE hive_metastore.datatools.sfera2_log_changes 
+          query: `UPDATE prod_catalog.datatools.sfera2_log_changes 
                   SET is_current = false, end_date = '${previousEndDates[i]}' 
                   WHERE UID=${uids[i]} 
                     AND change_type="${changeTypes[i]}" 
@@ -1389,10 +1389,10 @@ async function finalSubmit() {
       method: "POST",
       body: JSON.stringify({
         requestor: "user",
-        query: `INSERT INTO hive_metastore.datatools.sfera2_log_changes 
+        query: `INSERT INTO prod_catalog.datatools.sfera2_log_changes 
                 (UID, CHANGE_TYPE, NEW_VALUE, START_DATE, OLD_END_DATE, IS_CURRENT)
                 SELECT UID, NEW_OBJECT, NEW_VALUE, NEW_START_DATE, PREVIOUS_END_DATE, true 
-                FROM hive_metastore.datatools.pre_sfera_changes`
+                FROM prod_catalog.datatools.pre_sfera_changes`
       }),
       headers: { "Content-type": "application/json; charset=UTF-8" }
     });
@@ -1402,7 +1402,7 @@ async function finalSubmit() {
       method: "POST",
       body: JSON.stringify({
         requestor: "user",
-        query: `DELETE FROM hive_metastore.datatools.pre_sfera_changes`
+        query: `DELETE FROM prod_catalog.datatools.pre_sfera_changes`
       }),
       headers: { "Content-type": "application/json; charset=UTF-8" }
     });
@@ -1412,7 +1412,7 @@ async function finalSubmit() {
       method: "POST",
       body: JSON.stringify({
         requestor: "user",
-        query: `CREATE OR REPLACE TABLE hive_metastore.datatools.sfera2_log_changes_final
+        query: `CREATE OR REPLACE TABLE prod_catalog.datatools.sfera2_log_changes_final
                 AS
                 SELECT UID,
                        change_type,
@@ -1423,7 +1423,7 @@ async function finalSubmit() {
                        lag(end_date) over(PARTITION BY UID, change_type ORDER BY start_date) as old_end_date,
                        end_date, 
                        is_current
-                FROM hive_metastore.datatools.sfera2_log_changes
+                FROM prod_catalog.datatools.sfera2_log_changes
                 ORDER BY UID, change_type, start_date`
       }),
       headers: { "Content-type": "application/json; charset=UTF-8" }
@@ -1468,7 +1468,7 @@ $(document).ready(function(){
 
   let get_system_names_query = {
     "requestor": "user",
-    "query": `SELECT * FROM hive_metastore.datatools.sfera2_system_names ORDER BY ID`
+    "query": `SELECT * FROM prod_catalog.datatools.sfera2_system_names ORDER BY ID`
   }
 
   fetch("http://10.1.38.5:7499/dbq", {
@@ -1525,7 +1525,7 @@ function systemIDSubmit(){
 
   let system_id_submit_query = {
     "requestor": "user",
-    "query": `INSERT INTO hive_metastore.datatools.sfera2_employee_system_ids VALUES(${employeeUID}, '${systemValue}', '${systemIdValue}', '${isoTimestamp}')
+    "query": `INSERT INTO prod_catalog.datatools.sfera2_employee_system_ids VALUES(${employeeUID}, '${systemValue}', '${systemIdValue}', '${isoTimestamp}')
     `
   }
 
@@ -1584,7 +1584,7 @@ async function finalTerminate(){
 
   let terminate_query = {
     "requestor": "user",
-    "query": `UPDATE hive_metastore.datatools.sfera2_employees SET termination_date='${terminationDate}' where UID=${UID}`
+    "query": `UPDATE prod_catalog.datatools.sfera2_employees SET termination_date='${terminationDate}' where UID=${UID}`
   }
 
   await fetch("http://10.1.38.5:7499/dbq", {
