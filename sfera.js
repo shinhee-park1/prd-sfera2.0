@@ -7,6 +7,20 @@ const hireDateValues = []
 const terminationDateValues = []
 const supervisorValues = []
 
+const AUTO_REFRESH_INTERVAL_MS = 15 * 1000
+const AUTO_REFRESH_SESSION_KEY = 'sferaAutoRefreshCompleted'
+
+function scheduleAutoRefresh() {
+  if (window.sessionStorage.getItem(AUTO_REFRESH_SESSION_KEY) === 'true') {
+    return
+  }
+
+  window.sessionStorage.setItem(AUTO_REFRESH_SESSION_KEY, 'true')
+  window.setTimeout(function () {
+    window.location.reload()
+  }, AUTO_REFRESH_INTERVAL_MS)
+}
+
 
 function showLoadingSign(){
   console.log('loading')
@@ -31,7 +45,7 @@ $(document).ready(function(){
     "query": "SELECT * FROM prod_catalog.datatools.sfera2_employees"
   }
 
-  fetch("http://10.1.38.5:7499/dbq", {
+  fetch("http://10.1.38.5:7499/dbq/", {
     method: "POST",
     body: JSON.stringify(post_data),
     headers: {
@@ -95,6 +109,12 @@ $(document).ready(function(){
 
         window.location.href = '/edit.html';
     });
+
+    scheduleAutoRefresh()
+  })
+  .catch(error => {
+    console.error('Error loading employee data:', error)
+    scheduleAutoRefresh()
   })
 
   //above is testing
@@ -132,7 +152,7 @@ async function submit(){
       "query": "SELECT COUNT(*) FROM prod_catalog.datatools.sfera2_employees"
     }
 
-    await fetch("http://10.1.38.5:7499/dbq", {
+    await fetch("http://10.1.38.5:7499/dbq/", {
       method: "POST",
       body: JSON.stringify(post_data),
       headers: {
@@ -177,7 +197,7 @@ async function submit(){
 
       }
 
-      fetch("http://10.1.38.5:7499/dbq", {
+      fetch("http://10.1.38.5:7499/dbq/", {
         method: "POST",
         body: JSON.stringify(submit_data),
         headers: {
