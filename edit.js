@@ -436,6 +436,7 @@ fetch("http://10.1.38.5:7499/dbq", {
       })
   
         selectOptions = document.getElementById("supervisorDropdown")
+          sferaManagers.sort((left, right) => left.localeCompare(right))
           for (i=0; i<sferaManagers.length; i++){
           selectOptions.options[selectOptions.options.length] = new Option(sferaManagers[i], sferaManagers[i])
         }
